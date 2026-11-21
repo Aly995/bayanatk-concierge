@@ -38,6 +38,7 @@ bayanatk-concierge/
 | Follow code style, testing, Arabic/RTL | `references/code-standards.md` |
 | Change how hotel websites look | `references/design-system.md` |
 | Bring a new hotel onto the system | `workspaces/hotel-onboarding/CONTEXT.md` |
+| Change photos, AI facts, content, colours (how-to) | `docs/CUSTOMISE.md` |
 | See what happened last and what is next | newest file in `journal/` |
 | Read the method | `_core/CONVENTIONS.md` |
 

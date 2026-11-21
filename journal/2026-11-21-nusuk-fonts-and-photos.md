@@ -16,6 +16,9 @@ Replace the drawings with Ali's stock photos and switch the website fonts to mat
   headline in English or Arabic.
 - Photo schema: optional `focus` point for crops. Test added.
 - `public/images/originals/` is git-ignored; only WebP files are committed.
+- Manuals: `docs/CUSTOMISE.md` (photos, AI facts, content, colours, wording, settings,
+  troubleshooting) and `docs/QUICK_REFERENCE.md`, checked against the code. Staff guide in
+  Arabic and English as a shareable document outside the repo (Ali's choice).
 
 ## Decisions
 - Ali chose the star-window photo for the hero (option A) and approved the colour fix.
@@ -23,6 +26,7 @@ Replace the drawings with Ali's stock photos and switch the website fonts to mat
 - The quad room photo supplied was an iStock preview with the watermark and ID: not used.
 
 ## Open
+- Staff guide: add Bayanatk's WhatsApp number and email before sharing it with a hotel.
 - Quad Room and Family Suite still show drawings: need licensed photos (the iStock image
   needs buying; the clean download can then be added).
 - Keep a record of where each photo came from and its licence.

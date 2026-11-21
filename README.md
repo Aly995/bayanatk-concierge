@@ -104,6 +104,12 @@ Copy `.env.example` to `.env.local` and fill in what you have. Each part switche
 | `npm run site:check -- <file>` | Check a hotel's website content (schema, ids, colour contrast) |
 | `npm run images:optimize` | Turn photos in `public/images/originals/` into web sizes (`/images/<name>`) |
 
+## Manuals
+
+- [docs/CUSTOMISE.md](docs/CUSTOMISE.md): change photos, AI facts, website content, colours, wording and settings
+- [docs/QUICK_REFERENCE.md](docs/QUICK_REFERENCE.md): links, commands and "where is what" on one page
+- Staff guide for hotels (Arabic and English): a shareable document, "Bayanatk Concierge Staff Guide"
+
 ## Deploying
 
 The app deploys to Cloudflare Workers at `demo.bayanatk.com`, redeploying on every push to GitHub.
