@@ -41,8 +41,8 @@ Rules:
 - Alt text in both languages describes what the photo shows, not what you want it to say.
 - Only photos the hotel owns or has a licence for. Never a watermarked stock preview, and
   never crop a watermark out.
-- Facilities show as icon cards until every facility has a photo; then they switch to photo
-  rows.
+- Facilities show as a two-column list until every facility has a photo; then they switch to
+  photo rows.
 
 ## 2. Change what the AI knows
 
@@ -83,7 +83,7 @@ With the key set, the real AI reads `knowledge_items` directly.
 | Facilities | `facilities`: `icon`, `title`, `text`, `photo` |
 | Questions, policies | `faqs`, `policies` (`checkIn`, `checkOut` as `HH:MM`, `cancellation`, `children`) |
 | Phone, WhatsApp, email | `contact` |
-| Guest ratings | `ratings`: real scores only, with `source`, `score`, `outOf`, `count`, `url`. Empty = no section for real hotels |
+| Guest ratings | `ratings`: real scores only, with `source`, `score`, `outOf`, `count`, `url`. Shown as one line under the rooms. Empty = nothing shown for real hotels |
 | Tourism licence | `licence` |
 
 Every text has `en` and `ar`. The full shape is `src/lib/site/schema.ts`.

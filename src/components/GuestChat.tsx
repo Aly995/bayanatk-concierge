@@ -164,7 +164,7 @@ export function GuestChat(props: { slug: string; name: string; nameAr: string; p
           type="submit"
           disabled={sending || !text.trim()}
           aria-label="Send · إرسال"
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-hotel text-hotel-on-primary transition-colors hover:bg-hotel-deep disabled:cursor-not-allowed disabled:bg-hotel/10 disabled:text-hotel/45"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-hotel text-hotel-on-primary press hover:bg-hotel-deep disabled:cursor-not-allowed disabled:bg-hotel/10 disabled:text-hotel/45"
         >
           <Icon name="send" className="size-5" />
         </button>
@@ -239,7 +239,7 @@ function ChipRow({ chips, onPick, label }: { chips: Chip[]; onPick: (text: strin
             lang={chip.lang}
             dir="auto"
             onClick={() => onPick(chip.text)}
-            className="rounded-full border border-hotel/30 bg-hotel-paper px-3.5 py-1.5 text-sm text-hotel transition-colors hover:border-hotel hover:bg-hotel/[0.05]"
+            className="rounded-full border border-hotel/30 bg-hotel-paper px-3.5 py-1.5 text-sm text-hotel press hover:border-hotel hover:bg-hotel/[0.05]"
           >
             {chip.text}
           </button>

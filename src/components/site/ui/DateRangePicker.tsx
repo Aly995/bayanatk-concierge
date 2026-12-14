@@ -136,7 +136,7 @@ export function DateRangePicker(props: {
   const field = (label: string, iso: ISODate | null) => (
     <span className="flex min-w-0 flex-1 flex-col items-start px-3 py-2 text-start">
       <span className="text-xs font-semibold text-hotel-ink/65">{label}</span>
-      <span className={`truncate text-[16px] ${iso ? "font-semibold text-hotel-ink" : "text-hotel-ink/55"}`}>
+      <span className={`truncate text-[16px] tabular-nums ${iso ? "font-semibold text-hotel-ink" : "text-hotel-ink/55"}`}>
         {iso ? shortDate(iso, props.lang) : s.picker.choose}
       </span>
       {iso && <span className="truncate text-xs text-hotel-ink/60">{hijriDate(iso, props.lang)}</span>}
@@ -172,7 +172,7 @@ export function DateRangePicker(props: {
         <span aria-hidden="true" className="h-8 w-px bg-hotel-ink/15" />
         {field(s.bar.checkOut, range.end)}
         {nights > 0 && (
-          <span className="me-3 shrink-0 rounded-full bg-hotel/[0.08] px-2.5 py-1 text-xs font-semibold text-hotel">{s.booking.nights(nights)}</span>
+          <span className="me-3 shrink-0 rounded-full bg-hotel/[0.08] px-2.5 py-1 text-xs font-semibold tabular-nums text-hotel">{s.booking.nights(nights)}</span>
         )}
       </button>
       {error && (
@@ -186,7 +186,7 @@ export function DateRangePicker(props: {
           id={dialogId}
           role="dialog"
           aria-label={s.picker.dialog}
-          className="absolute start-0 top-full z-40 mt-2 w-[min(23rem,calc(100vw-2rem))] rounded-card bg-hotel-paper p-4 text-hotel-ink shadow-card ring-1 ring-hotel-ink/10"
+          className="pop-in absolute start-0 top-full z-40 mt-2 w-[min(23rem,calc(100vw-2rem))] rounded-card bg-hotel-paper p-4 text-hotel-ink shadow-card ring-1 ring-hotel-ink/10"
         >
           <div className="flex items-center justify-between gap-2">
             <button type="button" aria-label={s.picker.prevMonth} onClick={() => setView((v) => addMonths(v.year, v.month, -1))} className="rounded-full p-2 hover:bg-hotel/[0.07]">
@@ -201,7 +201,7 @@ export function DateRangePicker(props: {
             </button>
           </div>
 
-          <table ref={gridRef} role="grid" aria-label={gregorianMonthLabel(view.year, view.month, props.lang)} onKeyDown={onGridKey} className="mt-3 w-full border-collapse text-center">
+          <table ref={gridRef} role="grid" aria-label={gregorianMonthLabel(view.year, view.month, props.lang)} onKeyDown={onGridKey} className="mt-3 w-full border-collapse text-center tabular-nums">
             <thead>
               <tr>
                 {weekdays.map((d) => (
@@ -257,7 +257,7 @@ export function DateRangePicker(props: {
               <button type="button" onClick={() => setRange({ start: null, end: null })} className="rounded-control px-3 py-1.5 font-semibold text-hotel hover:bg-hotel/[0.07]">
                 {s.picker.clear}
               </button>
-              <button type="button" onClick={close} className="rounded-control bg-hotel px-3 py-1.5 font-semibold text-hotel-on-primary">
+              <button type="button" onClick={close} className="press rounded-control bg-hotel px-3 py-1.5 font-semibold text-hotel-on-primary">
                 {s.picker.done}
               </button>
             </span>

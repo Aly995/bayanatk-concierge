@@ -16,7 +16,7 @@ export const hotelName = (hotel: Hotel, lang: SiteLanguage) => (lang === "ar" ? 
 
 /** The page's one accent (10%) button style: gold with dark text, for the main action only. */
 export const accentButton =
-  "inline-flex items-center justify-center rounded-control bg-hotel-accent px-5 py-3 font-semibold text-hotel-ink hover:brightness-105 focus-visible:outline-hotel-on-primary";
+  "inline-flex items-center justify-center rounded-control bg-hotel-accent px-5 py-3 font-semibold text-hotel-ink press hover:brightness-105 focus-visible:outline-hotel-on-primary";
 
 export function DemoBanner({ site, s }: SiteProps) {
   if (!site.isDemo) return null;
@@ -38,7 +38,7 @@ export function SiteHeader({ hotel, lang, s }: SiteProps) {
   return (
     <header className="sticky top-0 z-30 bg-hotel text-hotel-on-primary shadow-[0_1px_0_var(--color-hotel-deep)]">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
-        <Link href={home} className="min-w-0 truncate font-display text-xl font-semibold">
+        <Link href={home} className="flex min-h-11 min-w-0 items-center truncate font-display text-xl font-semibold">
           {hotelName(hotel, lang)}
         </Link>
         <nav aria-label={s.sectionsLabel} className="ms-auto hidden gap-5 text-[15px] xl:flex">
@@ -48,14 +48,14 @@ export function SiteHeader({ hotel, lang, s }: SiteProps) {
             </a>
           ))}
         </nav>
-        <a href={sitePath(hotel.slug, other)} hrefLang={other} lang={other} className="ms-auto shrink-0 text-[15px] hover:underline xl:ms-0">
+        <a href={sitePath(hotel.slug, other)} hrefLang={other} lang={other} className="ms-auto inline-flex min-h-11 shrink-0 items-center px-1 text-[15px] hover:underline xl:ms-0">
           {s.otherLangName}
         </a>
         <Link href={sitePath(hotel.slug, lang, "book")} className={`${accentButton} shrink-0 px-4 py-2 text-[15px] max-sm:hidden`}>
           {s.book}
         </Link>
         <details className="group relative xl:hidden">
-          <summary className="cursor-pointer list-none rounded-control border border-hotel-on-primary/30 px-3 py-1.5 text-[15px] [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-control border border-hotel-on-primary/30 px-3 text-[15px] [&::-webkit-details-marker]:hidden">
             {s.menu}
           </summary>
           <nav aria-label={s.sectionsLabel} className="absolute end-0 top-full mt-2 w-56 rounded-control bg-hotel-paper p-2 text-hotel-ink shadow-xl">
@@ -78,7 +78,8 @@ export function SiteHeader({ hotel, lang, s }: SiteProps) {
  */
 export function SiteFooter({ hotel, site, lang, s }: SiteProps) {
   const other: SiteLanguage = lang === "ar" ? "en" : "ar";
-  const link = "text-hotel-on-primary/85 underline-offset-4 hover:text-hotel-on-primary hover:underline";
+  // Footer links are at least 44px tall, so they are easy to tap on a phone.
+  const link = "inline-flex min-h-11 items-center text-hotel-on-primary/85 underline-offset-4 hover:text-hotel-on-primary hover:underline";
   const head = "font-display text-lg font-semibold";
   return (
     <footer className="relative isolate overflow-hidden bg-hotel-deep text-hotel-on-primary">
@@ -96,7 +97,7 @@ export function SiteFooter({ hotel, site, lang, s }: SiteProps) {
         <div>
           <h2 className={head}>{s.contactTitle}</h2>
           <span aria-hidden="true" className="mt-3 block h-px w-10 bg-hotel-accent" />
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-3">
             <li>
               <a href={whatsappHref(site.contact.whatsapp)} target="_blank" rel="noopener" className={`inline-flex items-center gap-2 ${link}`}>
                 <WhatsAppIcon className="size-4" />
@@ -133,9 +134,9 @@ export function SiteFooter({ hotel, site, lang, s }: SiteProps) {
         <div>
           <h2 className={head}>{s.footer.language}</h2>
           <span aria-hidden="true" className="mt-3 block h-px w-10 bg-hotel-accent" />
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-3">
             <li>
-              <span aria-current="true" className="font-semibold">{s.langName}</span>
+              <span aria-current="true" className="inline-flex min-h-11 items-center font-semibold">{s.langName}</span>
             </li>
             <li>
               <a href={sitePath(hotel.slug, other)} hrefLang={other} lang={other} className={link}>
@@ -143,7 +144,7 @@ export function SiteFooter({ hotel, site, lang, s }: SiteProps) {
               </a>
             </li>
           </ul>
-          <ul className="mt-8 space-y-3 text-sm">
+          <ul className="mt-6 text-sm">
             <li><Link href={`/h/${hotel.slug}/privacy`} className={link}>{s.privacy}</Link></li>
             <li><a href="https://bayanatk.com" className={link}>{s.madeBy}</a></li>
           </ul>

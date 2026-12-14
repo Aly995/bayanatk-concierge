@@ -361,7 +361,7 @@ export function BookingForm(props: {
       {formError && <p role="alert" className="mt-6 rounded-control bg-red-50 px-4 py-3 font-semibold text-red-800">{formError}</p>}
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={sending} className="rounded-control bg-hotel-accent px-6 py-3.5 font-semibold text-hotel-ink hover:brightness-105 disabled:opacity-60">
+        <button type="submit" disabled={sending} className="press rounded-control bg-hotel-accent px-6 py-3.5 font-semibold text-hotel-ink hover:brightness-105 disabled:opacity-60">
           {step === 3 ? (sending ? s.sending : s.send) : s.next}
         </button>
         {step !== 1 && (

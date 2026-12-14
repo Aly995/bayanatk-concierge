@@ -30,15 +30,18 @@ const section = "py-section-sm md:py-section";
 const h2 = "font-display text-[2rem] font-semibold leading-tight tracking-display text-hotel sm:text-[2.75rem]";
 const lead = "mt-4 max-w-2xl text-lg leading-relaxed text-hotel-ink/75";
 const outlineButton =
-  "inline-flex items-center justify-center gap-2 rounded-control border border-hotel px-5 py-2.5 font-semibold text-hotel transition-colors hover:bg-hotel hover:text-hotel-on-primary";
+  "inline-flex items-center justify-center gap-2 rounded-control border border-hotel px-5 py-2.5 font-semibold text-hotel press hover:bg-hotel hover:text-hotel-on-primary";
 const solidButton =
-  "inline-flex items-center justify-center rounded-control bg-hotel px-5 py-2.5 font-semibold text-hotel-on-primary transition-colors hover:bg-hotel-deep";
+  "inline-flex items-center justify-center rounded-control bg-hotel px-5 py-2.5 font-semibold text-hotel-on-primary press hover:bg-hotel-deep";
 
-/** Section heading with the brass divider above it. */
-function Heading({ id, title, intro, center = false }: { id: string; title: string; intro?: string; center?: boolean }) {
+/**
+ * Section heading. The brass star divider is kept for the welcome only: one ornament used
+ * once reads as a choice, the same ornament above every heading reads as a template.
+ */
+function Heading({ id, title, intro, center = false, divider = false }: { id: string; title: string; intro?: string; center?: boolean; divider?: boolean }) {
   return (
     <div className={center ? "flex flex-col items-center text-center" : ""}>
-      <SectionDivider className="mb-5" width="w-28" />
+      {divider && <SectionDivider className="mb-5" width="w-28" />}
       <h2 id={id} className={h2}>
         {title}
       </h2>
@@ -136,7 +139,7 @@ function KeyFacts({ site, lang, s }: SiteProps) {
 export function Rooms({ hotel, site, lang, s }: SiteProps) {
   return (
     <section id="rooms" aria-labelledby="rooms-title" className={`scroll-mt-20 pb-section-sm pt-[calc(var(--spacing-section-sm)+3rem)] md:pb-section md:pt-[calc(var(--spacing-section)+3rem)]`}>
-      <div className={`${wrap} reveal`}>
+      <div className={`${wrap}`}>
         <Heading id="rooms-title" title={s.roomsTitle} intro={s.roomsIntro} />
         {/* Phones: a swipeable row of cards. Tablets and up: a grid. */}
         <ul className="-mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
@@ -172,7 +175,7 @@ export function Rooms({ hotel, site, lang, s }: SiteProps) {
                     </li>
                   )}
                 </ul>
-                <p className="mt-auto border-t border-hotel-ink/10 pt-4 font-semibold">{s.fromPerNight(formatPrice(room.fromPrice))}</p>
+                <p className="mt-auto border-t border-hotel-ink/10 pt-4 font-semibold tabular-nums">{s.fromPerNight(formatPrice(room.fromPrice))}</p>
                 <Link href={`${sitePath(hotel.slug, lang, "book")}?room=${room.id}`} className={`${solidButton} mt-3 w-full`}>
                   {s.requestRoom}
                 </Link>
@@ -180,6 +183,7 @@ export function Rooms({ hotel, site, lang, s }: SiteProps) {
             </li>
           ))}
         </ul>
+        <RatingsLine site={site} lang={lang} s={s} hotel={hotel} />
       </div>
     </section>
   );
@@ -190,7 +194,7 @@ export function WalkToHaram({ hotel, site, lang, s }: SiteProps) {
   const { location } = site;
   return (
     <section id="location" aria-labelledby="location-title" className={`scroll-mt-20 bg-hotel-paper ${section}`}>
-      <div className={`${wrap} reveal grid items-center gap-12 md:grid-cols-[1fr_1.25fr]`}>
+      <div className={`${wrap} grid items-center gap-12 md:grid-cols-[1fr_1.25fr]`}>
         <div>
           <Heading id="location-title" title={s.walkMap.title} intro={`${s.walk(location.walkMinutesToHaram)}. ${s.viaGate(pick(location.gate, lang))}.`} />
           <ul className="mt-8 space-y-3">
@@ -228,8 +232,8 @@ export function Welcome({ site, lang, s }: SiteProps) {
       <div aria-hidden="true" className="absolute inset-0 -z-10 [mask-image:radial-gradient(closest-side,black,transparent)]">
         <GeometricPattern color="var(--color-hotel)" opacity={0.09} size={120} />
       </div>
-      <div className={`${wrap} reveal`}>
-        <Heading id="welcome-title" title={site.welcomeTitle ? pick(site.welcomeTitle, lang) : s.welcomeTitle} intro={pick(site.intro, lang)} center />
+      <div className={`${wrap}`}>
+        <Heading id="welcome-title" title={site.welcomeTitle ? pick(site.welcomeTitle, lang) : s.welcomeTitle} intro={pick(site.intro, lang)} center divider />
       </div>
     </section>
   );
@@ -237,13 +241,14 @@ export function Welcome({ site, lang, s }: SiteProps) {
 
 export function Facilities({ site, lang, s }: SiteProps) {
   if (site.facilities.length === 0) return null;
-  // Image rows need a photo for every facility; until then, compact icon cards.
+  // Image rows need a photo for every facility; until then, a two-column list.
   const allPhotos = site.facilities.every((f) => f.photo);
   return (
     <section id="facilities" aria-labelledby="facilities-title" className={`scroll-mt-20 bg-hotel-paper ${section}`}>
-      <div className={`${wrap} reveal`}>
-        <Heading id="facilities-title" title={s.facilitiesTitle} />
+      <div className={`${wrap}`}>
         {allPhotos ? (
+          <>
+          <Heading id="facilities-title" title={s.facilitiesTitle} />
           <div className="mt-12 space-y-14 md:space-y-20">
             {site.facilities.map((f, i) => (
               <article key={f.id} className={`grid items-center gap-8 md:gap-14 ${i % 2 === 1 ? "md:grid-cols-[6fr_5fr]" : "md:grid-cols-[5fr_6fr]"}`}>
@@ -260,60 +265,24 @@ export function Facilities({ site, lang, s }: SiteProps) {
               </article>
             ))}
           </div>
+          </>
         ) : (
-          <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {site.facilities.map((f) => (
-              <li key={f.id} className="flex gap-4">
-                <span className="flex size-14 shrink-0 items-center justify-center rounded-t-arch rounded-b-control bg-hotel/[0.07] text-hotel">
-                  <Icon name={f.icon} className="size-6" />
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-hotel">{pick(f.title, lang)}</h3>
-                  <p className="mt-2 leading-relaxed text-hotel-ink/80">{pick(f.text, lang)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
-  );
-}
-
-/**
- * Real guest ratings, entered from the hotel's public review profiles. Never invented:
- * without ratings, the demo shows a labelled placeholder and real hotels show nothing.
- */
-export function GuestRatings({ site, s }: SiteProps) {
-  if (site.ratings.length === 0 && !site.isDemo) return null;
-  return (
-    <section aria-labelledby="ratings-title" className={section}>
-      <div className={`${wrap} reveal`}>
-        <Heading id="ratings-title" title={s.ratings.title} />
-        {site.ratings.length > 0 ? (
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {site.ratings.map((r) => (
-              <li key={r.source}>
-                <a href={r.url} target="_blank" rel="noopener" className="block rounded-card bg-hotel-paper p-6 shadow-card ring-1 ring-hotel-ink/5 hover:ring-hotel/30">
-                  <p className="font-semibold text-hotel-ink/70">{r.source}</p>
-                  <p className="mt-2 font-display text-4xl font-semibold text-hotel">
-                    {r.score} <span className="text-base text-hotel-ink/60">{s.ratings.outOf(r.outOf)}</span>
-                  </p>
-                  <p className="mt-1 text-sm text-hotel-ink/65">{s.ratings.reviews(r.count)}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="mt-10 flex flex-col items-start gap-4 rounded-card border-2 border-dashed border-hotel-ink/20 p-6 sm:flex-row sm:items-center sm:p-8">
-            <span aria-hidden="true" className="flex gap-1 text-hotel-accent">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <svg key={i} viewBox="0 0 24 24" className="size-6">
-                  <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                </svg>
+          // Until every facility has a photo: the heading beside a list, like a fact sheet.
+          <div className="grid gap-10 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <Heading id="facilities-title" title={s.facilitiesTitle} />
+            </div>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
+              {site.facilities.map((f) => (
+                <li key={f.id} className="flex gap-4 border-t border-hotel-ink/10 py-6">
+                  <Icon name={f.icon} className="mt-1 size-5 shrink-0 text-hotel" />
+                  <div>
+                    <h3 className="text-lg font-semibold text-hotel-ink">{pick(f.title, lang)}</h3>
+                    <p className="mt-1.5 leading-relaxed text-hotel-ink/75">{pick(f.text, lang)}</p>
+                  </div>
+                </li>
               ))}
-            </span>
-            <p className="max-w-2xl text-hotel-ink/75">{s.ratings.sampleNote}</p>
+            </ul>
           </div>
         )}
       </div>
@@ -321,15 +290,61 @@ export function GuestRatings({ site, s }: SiteProps) {
   );
 }
 
+/**
+ * Real guest ratings, entered from the hotel's public review profiles, as one line under
+ * the rooms. Never invented: without ratings, the demo shows a labelled one-line
+ * placeholder and real hotels show nothing.
+ */
+function RatingsLine({ site, s }: SiteProps) {
+  if (site.ratings.length === 0 && !site.isDemo) return null;
+  if (site.ratings.length > 0) {
+    return (
+      <ul aria-label={s.ratings.title} className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-hotel-ink/10 pt-6">
+        {site.ratings.map((r) => (
+          <li key={r.source}>
+            <a href={r.url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 text-hotel-ink/80 hover:text-hotel">
+              <Stars filled />
+              <span className="font-semibold tabular-nums text-hotel">
+                {r.score} <span className="font-normal text-hotel-ink/65">{s.ratings.outOf(r.outOf)}</span>
+              </span>
+              <span>{r.source}</span>
+              <span className="tabular-nums text-hotel-ink/65">{s.ratings.reviews(r.count)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <p className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-hotel-ink/10 pt-6 text-sm text-hotel-ink/70">
+      <span className="sr-only">{s.ratings.title}: </span>
+      <Stars />
+      {s.ratings.sampleNote}
+    </p>
+  );
+}
+
+function Stars({ filled = false }: { filled?: boolean }) {
+  return (
+    <span aria-hidden="true" className="flex gap-0.5 text-hotel-accent">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <svg key={i} viewBox="0 0 24 24" className="size-4">
+          <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
 export function Offers({ hotel, site, lang, s }: SiteProps) {
   if (site.offers.length === 0) return null;
   return (
-    <section id="offers" aria-labelledby="offers-title" className={`scroll-mt-20 bg-hotel-paper ${section}`}>
-      <div className={`${wrap} reveal`}>
+    <section id="offers" aria-labelledby="offers-title" className={`scroll-mt-20 ${section}`}>
+      <div className={`${wrap}`}>
         <Heading id="offers-title" title={s.offersTitle} />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {site.offers.map((offer) => (
-            <article key={offer.id} className="flex flex-col rounded-card border-t-2 border-hotel-accent bg-hotel-surface p-7 sm:p-9">
+            <article key={offer.id} className="flex flex-col rounded-card border border-hotel-accent/45 bg-hotel-paper p-7 sm:p-9">
               <h3 className="font-display text-2xl font-semibold text-hotel">{pick(offer.title, lang)}</h3>
               <p className="mt-1 text-[15px] font-semibold text-hotel-ink/70">{pick(offer.validity, lang)}</p>
               <p className="mt-4 leading-relaxed">{pick(offer.description, lang)}</p>
@@ -357,7 +372,7 @@ export function Groups({ hotel, lang, s }: SiteProps) {
   return (
     <section id="groups" aria-labelledby="groups-title" className="relative isolate scroll-mt-20 overflow-hidden bg-hotel text-hotel-on-primary">
       <GeometricPattern opacity={0.14} size={80} className="-z-10" />
-      <div className={`${wrap} ${section} reveal flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between`}>
+      <div className={`${wrap} ${section} flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between`}>
         <div className="max-w-2xl">
           <h2 id="groups-title" className="font-display text-[2rem] font-semibold leading-tight tracking-display sm:text-[2.5rem]">{s.groupsTitle}</h2>
           <p className="mt-3 text-lg text-hotel-on-primary/85">{s.groupsBody}</p>
@@ -380,7 +395,7 @@ export function FaqAndPolicies({ site, lang, s }: SiteProps) {
   ];
   return (
     <section id="faq" aria-labelledby="faq-title" className={`scroll-mt-20 ${section}`}>
-      <div className={`${wrap} reveal grid gap-12 lg:grid-cols-[1.6fr_1fr]`}>
+      <div className={`${wrap} grid gap-12 lg:grid-cols-[1.6fr_1fr]`}>
         <div>
           <Heading id="faq-title" title={s.faqTitle} />
           <div className="mt-10 divide-y divide-hotel-ink/10 border-y border-hotel-ink/10">

@@ -21,8 +21,8 @@ export const DEMO_SITE: SiteInput = {
     ar: "على بُعد خمس دقائق من المسجد النبوي",
   },
   intro: {
-    en: "A calm, family-run stay in the central area of Madinah, built around the rhythm of prayer: early breakfast, suhoor in Ramadan, Zamzam water on every floor and a team that answers you in your language.",
-    ar: "إقامة هادئة في المنطقة المركزية بالمدينة المنورة، مصممة حول أوقات الصلاة: إفطار مبكر، وسحور في رمضان، وماء زمزم في كل طابق، وفريق يرد عليك بلغتك.",
+    en: "A family-run hotel in the central area of Madinah: breakfast after Fajr, suhoor in Ramadan, Zamzam water on every floor, and a team that answers you in your language.",
+    ar: "فندق عائلي في المنطقة المركزية بالمدينة المنورة: إفطار بعد الفجر، وسحور في رمضان، وماء زمزم في كل طابق، وفريق يرد عليك بلغتك.",
   },
   ...(DEMO_IMAGES.hero ? { heroPhoto: DEMO_IMAGES.hero } : {}),
   welcomeTitle: { en: "Welcome to Dar Al Noor", ar: "أهلاً بكم في دار النور" },

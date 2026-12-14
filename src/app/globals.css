@@ -94,12 +94,15 @@
 }
 
 /*
- * Motion, only for people who have not asked for less:
- * - the hero drawing's route draws itself once;
- * - sections fade and rise gently as they scroll into view, and the walking route on the
- *   map moves along. Both use scroll-driven animation (no JavaScript); browsers without it
- *   simply show everything in place;
+ * Motion, only for people who have not asked for less. One authored moment, not effects
+ * everywhere: sections do not fade in, so every section is visible from the first paint
+ * (also in link previews, print and fast scrolling).
+ * - the walking route on the map moves along as it scrolls into view (scroll-driven, no
+ *   JavaScript; browsers without it show the route in place);
+ * - the hero drawing's route draws itself once (only while a hotel has no hero photo);
  * - in the guest chat, the "typing" dots rise in turn.
+ * Feedback on an action (a pressed button, the calendar opening) is in `press` and
+ * `pop-in` below.
  */
 @media (prefers-reduced-motion: no-preference) {
   /* Guest chat: the three "typing" dots rise in turn. */
@@ -107,11 +110,6 @@
     animation: typing-dot 1.1s ease-in-out infinite;
   }
   @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
     .walk-route {
       animation: walk-along linear both;
       animation-timeline: view();
@@ -128,6 +126,48 @@
     animation: route-end 0.4s 2s ease-out forwards;
   }
 }
+/*
+ * Feedback on an action (always quick, and only movement that answers the person):
+ * - `press`: a pressed button shrinks very slightly, so it feels physical;
+ * - `pop-in`: a popover (the date calendar) grows from the control that opened it.
+ * Under reduced motion the press does not move and the popover only fades.
+ */
+@utility press {
+  transition-property: scale, background-color, border-color, color, filter;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: 0.97;
+    }
+  }
+}
+@layer components {
+  .pop-in {
+    transform-origin: top left;
+    animation: pop-in 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  [dir="rtl"] .pop-in {
+    transform-origin: top right;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pop-in {
+      animation-name: fade-in;
+    }
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes route-draw {
   to {
     stroke-dashoffset: 0;
@@ -136,16 +176,6 @@
 @keyframes route-end {
   to {
     opacity: 1;
-  }
-}
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 @keyframes walk-along {

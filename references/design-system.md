@@ -24,7 +24,7 @@ Change a token once in `globals.css` and every hotel follows. Change a hotel's c
 |-------|------|-------|----------|
 | about 60% | Surface (ivory) | `brand.surface` | Page background; sections alternate surface and white paper |
 | about 30% | Main colour (deep green) | `brand.primary` | Header, hero, headings, groups band, footer (`hotel-deep`), buttons |
-| about 10% | Accent (brass) | `brand.accent` | Main call to action, section dividers, check marks, small rules only |
+| about 10% | Accent (brass) | `brand.accent` | Main call to action, the welcome divider, check marks, small rules only |
 | text | Ink | `brand.ink` | Body text, text on accent buttons |
 
 Rules:
@@ -56,7 +56,7 @@ lines under about 75 characters. Nusuk's own display face ("Saud Hajj") is priva
 |-----------|--------------|
 | `ArchImageCard` | Arch-framed photo (or drawing) with a brass inner line; gentle zoom and pattern on hover |
 | `StatItem` | Icon, big value, short label (key facts strip) |
-| `SectionDivider` | Brass lines with an eight-point star, above section headings |
+| `SectionDivider` | Brass lines with an eight-point star. Used once, above the welcome heading: the same ornament on every heading reads as a template |
 | `GeometricPattern` | Eight-point-star lattice as an SVG background; `color`, `opacity`, `size` props |
 | `FloatingContactButton` | One round button: WhatsApp and the AI assistant (chat in a panel). On phones it appears after a short scroll so it does not cover the booking bar |
 | `DateRangePicker` | Check-in and check-out in one calendar, nights count, Hijri dates (Umm al-Qura), keyboard and right-to-left support |
@@ -73,15 +73,16 @@ Date logic lives in `src/lib/site/dates.ts` (tested in `tests/dates.test.ts`).
 1. Demo banner (demo hotel only), header on the main colour
 2. Hero: headline, gate, book-direct perks, the hero photo (or drawing) in an arched window,
    the booking bar, then the key facts strip hanging over the hero's bottom edge
-3. Rooms: arched cards with 3 to 4 amenity icons, "From SAR ___ / night" and Request this room
+3. Rooms: arched cards with 3 to 4 amenity icons, "From SAR ___ / night" and Request this
+   room; under them, one line of guest ratings (real ratings from `ratings`; the demo shows a
+   labelled one-line placeholder; real hotels without ratings show nothing; never invent scores)
 4. The walk to the Haram: address, train and airport, Google Maps link, walk map
-5. Welcome (pattern watermark)
-6. Facilities: icon cards, or alternating photo rows once every facility has a photo
-7. Guest ratings: real ratings from `ratings` in the site content. The demo shows a labelled
-   placeholder; real hotels without ratings show nothing. Never invent scores.
-8. Offers, then the Umrah groups band
-9. Questions with policies beside them
-10. Footer (`hotel-deep`): name and address, contact with WhatsApp, small walk map, language
+5. Welcome (pattern watermark, the page's one star divider)
+6. Facilities: the heading beside a two-column list with hairlines, or alternating photo rows
+   once every facility has a photo
+7. Offers (thin brass border all round), then the Umrah groups band
+8. Questions with policies beside them
+9. Footer (`hotel-deep`): name and address, contact with WhatsApp, small walk map, language
     switch. No payment-method logos.
 
 ## Photos
@@ -109,14 +110,29 @@ Drawings stand in until a hotel has photos. To add photos:
   after an answer, but not when the assistant is waiting for an answer (`src/lib/chat/chips.ts`).
 - Send is an icon button; disabled state is a pale tint of the main colour.
 
+Sections alternate surface and white backgrounds, and sections have different layouts
+(cards for rooms, map beside text, centred welcome, list for facilities): a page where every
+section has the same shape reads as a template.
+
 ## Motion
 
-Only for visitors who have not asked for less motion (`prefers-reduced-motion`):
-- the hero route draws itself once;
-- sections fade up as they scroll into view, and the walk-map route moves (scroll-driven
-  CSS, no JavaScript; older browsers show everything in place);
-- room images zoom slightly on hover; the chat's typing dots rise in turn.
-Interaction feedback (menus, calendar, questions opening) is always on.
+One authored moment, not effects everywhere. Sections never fade in: every section is
+visible from the first paint, including in link previews, print and fast scrolling.
+- The walk-map route moves along as it scrolls into view (scroll-driven CSS, no JavaScript).
+- The hero drawing's route draws itself once (only while a hotel has no hero photo).
+- Room images zoom slightly on hover (devices with a mouse); the chat's typing dots rise in turn.
+
+Feedback on an action, quick and from where it starts (`src/app/globals.css`):
+- `press`: buttons shrink to 97% while pressed (160 ms, ease-out). Add it to every new button.
+- `pop-in`: popovers such as the date calendar grow from the field that opened them (180 ms).
+Under reduced motion the press does not move and the calendar only fades.
+
+## Details
+
+- Prices, dates and counts use `tabular-nums`, so digits line up.
+- Every link and button is at least 44 px tall on phones (`min-h-11`), footer links included.
+- The floating contact button is solid green with a white rim, so it shows on green and light
+  sections alike.
 
 ## Reusing the design for another hotel
 

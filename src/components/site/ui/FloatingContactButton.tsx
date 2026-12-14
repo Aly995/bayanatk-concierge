@@ -103,6 +103,7 @@ export function FloatingContactButton(props: { lang: SiteLanguage; slug: string;
             </button>
           </div>
         )}
+        {/* Solid green with a white rim: visible on the green hero and footer and on light sections. */}
         <button
           ref={buttonRef}
           type="button"
@@ -110,7 +111,7 @@ export function FloatingContactButton(props: { lang: SiteLanguage; slug: string;
           aria-controls={menu ? menuId : undefined}
           aria-label={menu ? s.contact.close : s.contact.open}
           onClick={() => setMenu((v) => !v)}
-          className="flex size-14 items-center justify-center rounded-full bg-hotel text-hotel-on-primary shadow-float ring-2 ring-hotel-accent/70 transition-transform motion-safe:hover:scale-105"
+          className="flex size-14 items-center justify-center rounded-full bg-hotel text-hotel-on-primary shadow-float ring-[3px] ring-hotel-paper press hover:bg-hotel-deep"
         >
           <Icon name={menu ? "close" : "chat"} className="size-6" />
         </button>

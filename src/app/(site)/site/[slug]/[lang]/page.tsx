@@ -3,7 +3,6 @@ import {
   Facilities,
   FaqAndPolicies,
   Groups,
-  GuestRatings,
   Hero,
   Offers,
   Rooms,
@@ -52,7 +51,6 @@ export default async function HotelHome({ params }: { params: Params }) {
         <WalkToHaram {...props} />
         <Welcome {...props} />
         <Facilities {...props} />
-        <GuestRatings {...props} />
         <Offers {...props} />
         <Groups {...props} />
         <FaqAndPolicies {...props} />
