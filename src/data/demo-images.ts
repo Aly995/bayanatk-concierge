@@ -33,6 +33,23 @@ const HARAM_DUSK = photo(
   // Keep the Green Dome (right side of the photo) in portrait crops.
   { x: 100, y: 50 },
 );
+// Portrait photos: the focus keeps the bed and headboard, or the furniture wall, in the 4:5 crop.
+const ROOM_KING_BED = photo(
+  "room-king-bed",
+  {
+    en: "Guest room with a king bed, a tufted headboard, bedside lamps and a framed painting",
+    ar: "غرفة بسرير كبير ولوح رأس منجّد ومصابيح جانبية ولوحة معلّقة",
+  },
+  { x: 50, y: 72 },
+);
+const ROOM_TV_WARDROBE = photo(
+  "room-tv-wardrobe",
+  {
+    en: "Guest room with a wall-mounted TV, a long dresser, a full-length mirror and built-in wardrobes",
+    ar: "غرفة بشاشة تلفاز على الجدار وخزانة أدراج طويلة ومرآة طويلة وخزائن مدمجة",
+  },
+  { x: 50, y: 40 },
+);
 // Colour-corrected copy of Ali's photo (gentle white balance; highlights left as they were).
 const ROOM_TWO_BEDS = photo(
   "room-two-beds",
@@ -51,9 +68,8 @@ export const DEMO_IMAGES: {
   hero: GREEN_DOME_STAR,
   rooms: {
     "haram-view-double": HARAM_DUSK,
-    "family-suite": null, // placeholder-room-family-suite
-    // Waiting for a licensed photo (the one supplied was a watermarked iStock preview).
-    "quad-room": null, // placeholder-room-quad
+    "family-suite": ROOM_KING_BED,
+    "quad-room": ROOM_TV_WARDROBE,
     "accessible-double": ROOM_TWO_BEDS,
   },
   facilities: {

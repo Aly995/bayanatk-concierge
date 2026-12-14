@@ -29,10 +29,7 @@ const en = {
     assistant: "Ask our assistant",
     assistantNote: "Answers in your language, day and night",
   },
-  walkMap: {
-    title: "The walk to the Haram",
-    mosque: "The Prophet's Mosque",
-  },
+  locationTitle: "The walk to the Haram",
   ratings: {
     title: "Guest ratings",
     sampleNote: "Sample placeholder. The hotel's real Google and Booking.com ratings will show here once connected.",
@@ -82,7 +79,6 @@ const en = {
   groupsTitle: "Bringing an Umrah group?",
   groupsBody: "Agents and group leaders get a group rate, a rooming list template and one contact person for the whole stay.",
   groupsCta: "Ask for a group rate",
-  locationTitle: "Getting here",
   toHaram: "To the Prophet's Mosque",
   toAirport: "To Madinah airport",
   toTrain: "To the Haramain train station",
@@ -198,10 +194,7 @@ const ar: SiteStrings = {
     assistant: "اسأل مساعدنا",
     assistantNote: "يرد بلغتك ليلاً ونهاراً",
   },
-  walkMap: {
-    title: "الطريق إلى الحرم",
-    mosque: "المسجد النبوي",
-  },
+  locationTitle: "الطريق إلى الحرم",
   ratings: {
     title: "تقييمات الضيوف",
     sampleNote: "عنصر تجريبي. ستظهر هنا تقييمات الفندق الحقيقية على Google وBooking.com بعد ربطها.",
@@ -250,7 +243,6 @@ const ar: SiteStrings = {
   groupsTitle: "هل تأتي مع مجموعة عمرة؟",
   groupsBody: "للوكلاء وقادة المجموعات سعر خاص للمجموعة، ونموذج لتوزيع الغرف، وشخص واحد يتابع معكم طوال الإقامة.",
   groupsCta: "اطلب سعر المجموعة",
-  locationTitle: "الوصول إلينا",
   toHaram: "إلى المسجد النبوي",
   toAirport: "إلى مطار المدينة المنورة",
   toTrain: "إلى محطة قطار الحرمين",

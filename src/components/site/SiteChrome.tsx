@@ -5,7 +5,7 @@ import type { SiteStrings } from "@/lib/site/strings";
 import { mapsHref, telHref, whatsappHref } from "@/lib/site/links";
 import { GeometricPattern } from "./ui/GeometricPattern";
 import { Icon } from "./ui/Icon";
-import { WalkMap } from "./ui/WalkMap";
+import { LocationMark } from "./ui/LocationMark";
 import { WhatsAppIcon } from "./ui/WhatsAppIcon";
 import type { Hotel } from "@/lib/types";
 
@@ -121,14 +121,9 @@ export function SiteFooter({ hotel, site, lang, s }: SiteProps) {
         <div>
           <h2 className={head}>{s.footer.findUs}</h2>
           <span aria-hidden="true" className="mt-3 block h-px w-10 bg-hotel-accent" />
-          <a href={mapsHref(site.location.lat, site.location.lng)} target="_blank" rel="noopener" aria-label={`${s.footer.findUs}: ${s.openMap}`} className="mt-4 block">
-            <WalkMap
-              compact
-              hotelName={hotelName(hotel, lang)}
-              gateLabel={site.location.gate[lang]}
-              minutesLabel={s.minutes(site.location.walkMinutesToHaram)}
-              mosqueLabel=""
-            />
+          <a href={mapsHref(site.location.lat, site.location.lng)} target="_blank" rel="noopener" className={`mt-3 gap-3 ${link}`}>
+            <LocationMark tone="dark" size="sm" />
+            {s.openMap}
           </a>
         </div>
         <div>

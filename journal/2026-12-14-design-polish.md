@@ -20,13 +20,18 @@ design skills in Satr's guide (Impeccable, Taste, Emil Kowalski's skills), which
   (8 were smaller).
 - Welcome text: "A calm ... built around the rhythm of prayer" became plain facts, EN and AR.
 - Docs: design-system (page order, motion, details), CUSTOMISE.
+- Later the same day: the last two room photos (Family Suite: king bed; Quad Room: TV and
+  wardrobes), so every room card has a photo. The drawn walk map (location section and footer)
+  is replaced by a simple location logo (`LocationMark`), as Ali asked; the map component,
+  its strings and its scroll animation are removed.
 
 ## Decisions
 - Stats strip kept (Ali did not ask to change it; he requested it in the earlier spec).
-- Room photos left as they are until Ali supplies four room interiors in similar light.
+- Room photos used as supplied (no colour changes beyond the earlier fix on the accessible room).
 
 ## Open
-- Four matching room photos (the Haram View Double card should show the room and its window).
+- The Haram View Double card shows the Haram, not the room; a photo of the room with its window
+  would match the other three.
 
 ## Next
 - Ali reviews the live demo.

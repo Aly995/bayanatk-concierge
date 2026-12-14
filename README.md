@@ -29,7 +29,7 @@ takes booking requests with no payment, straight to the staff inbox.
 - **WhatsApp channel** (`/api/whatsapp`): Meta Cloud API webhook with signature checks,
   duplicate protection and fast responses.
 - **Hotel website** (`/site/<hotel>/en` and `/site/<hotel>/ar`): hero with a booking bar (date-range
-  picker with Hijri dates), key facts, room cards with prices, a walk map to the Haram, facilities,
+  picker with Hijri dates), key facts, room cards with prices, the walk to the Haram, facilities,
   guest ratings (real ones only), offers, Umrah groups, FAQ and policies, and one floating button for
   WhatsApp and the AI assistant. Colours follow the 60-30-10 rule from the hotel's own palette; design
   tokens and components are described in `references/design-system.md`. Photo slots fall back to drawn

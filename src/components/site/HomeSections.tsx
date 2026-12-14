@@ -22,7 +22,7 @@ import { Icon } from "./ui/Icon";
 import { SectionDivider } from "./ui/SectionDivider";
 import { SelectField } from "./ui/SelectField";
 import { StatItem } from "./ui/StatItem";
-import { WalkMap } from "./ui/WalkMap";
+import { LocationMark } from "./ui/LocationMark";
 
 const wrap = "mx-auto max-w-6xl px-5 sm:px-6";
 /** Vertical rhythm between sections: one token, tighter on phones. */
@@ -189,14 +189,14 @@ export function Rooms({ hotel, site, lang, s }: SiteProps) {
   );
 }
 
-/** The walk to the Haram gate, as a map: the hotel's strongest selling point. */
-export function WalkToHaram({ hotel, site, lang, s }: SiteProps) {
+/** The walk to the Haram gate: the hotel's strongest selling point, with a simple location mark. */
+export function WalkToHaram({ site, lang, s }: SiteProps) {
   const { location } = site;
   return (
     <section id="location" aria-labelledby="location-title" className={`scroll-mt-20 bg-hotel-paper ${section}`}>
-      <div className={`${wrap} grid items-center gap-12 md:grid-cols-[1fr_1.25fr]`}>
+      <div className={`${wrap} grid items-center gap-12 md:grid-cols-[1.4fr_1fr]`}>
         <div>
-          <Heading id="location-title" title={s.walkMap.title} intro={`${s.walk(location.walkMinutesToHaram)}. ${s.viaGate(pick(location.gate, lang))}.`} />
+          <Heading id="location-title" title={s.locationTitle} intro={`${s.walk(location.walkMinutesToHaram)}. ${s.viaGate(pick(location.gate, lang))}.`} />
           <ul className="mt-8 space-y-3">
             {[
               { icon: "pin" as const, text: pick(location.address, lang) },
@@ -214,12 +214,7 @@ export function WalkToHaram({ hotel, site, lang, s }: SiteProps) {
             {s.openMap}
           </a>
         </div>
-        <WalkMap
-          hotelName={lang === "ar" ? hotel.nameAr : hotel.name}
-          gateLabel={pick(location.gate, lang)}
-          minutesLabel={s.minutes(location.walkMinutesToHaram)}
-          mosqueLabel={s.walkMap.mosque}
-        />
+        <LocationMark className="mx-auto" />
       </div>
     </section>
   );

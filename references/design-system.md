@@ -61,7 +61,7 @@ lines under about 75 characters. Nusuk's own display face ("Saud Hajj") is priva
 | `FloatingContactButton` | One round button: WhatsApp and the AI assistant (chat in a panel). On phones it appears after a short scroll so it does not cover the booking bar |
 | `DateRangePicker` | Check-in and check-out in one calendar, nights count, Hijri dates (Umm al-Qura), keyboard and right-to-left support |
 | `SelectField` | Styled native select (adults, children) |
-| `WalkMap` | Stylised map: hotel to gate to the Haram, labelled with the walk time |
+| `LocationMark` | Simple location logo: a pin in a circle (green with a brass ring on light sections, faint with a brass pin in the footer) |
 | `HotelMark` | Arch-and-star mark for the assistant avatar until a hotel has a logo |
 | `Icon` | Lucide line icons by meaning (`breakfast`, `walk`, `send`...); start/end chevrons flip in Arabic |
 | `WhatsAppIcon` | Official WhatsApp glyph (Simple Icons, CC0) |
@@ -76,13 +76,13 @@ Date logic lives in `src/lib/site/dates.ts` (tested in `tests/dates.test.ts`).
 3. Rooms: arched cards with 3 to 4 amenity icons, "From SAR ___ / night" and Request this
    room; under them, one line of guest ratings (real ratings from `ratings`; the demo shows a
    labelled one-line placeholder; real hotels without ratings show nothing; never invent scores)
-4. The walk to the Haram: address, train and airport, Google Maps link, walk map
+4. The walk to the Haram: address, train and airport, Google Maps link, the location mark
 5. Welcome (pattern watermark, the page's one star divider)
 6. Facilities: the heading beside a two-column list with hairlines, or alternating photo rows
    once every facility has a photo
 7. Offers (thin brass border all round), then the Umrah groups band
 8. Questions with policies beside them
-9. Footer (`hotel-deep`): name and address, contact with WhatsApp, small walk map, language
+9. Footer (`hotel-deep`): name and address, contact with WhatsApp, Google Maps link with a small pin, language
     switch. No payment-method logos.
 
 ## Photos
@@ -111,14 +111,13 @@ Drawings stand in until a hotel has photos. To add photos:
 - Send is an icon button; disabled state is a pale tint of the main colour.
 
 Sections alternate surface and white backgrounds, and sections have different layouts
-(cards for rooms, map beside text, centred welcome, list for facilities): a page where every
+(cards for rooms, text beside the location mark, centred welcome, list for facilities): a page where every
 section has the same shape reads as a template.
 
 ## Motion
 
 One authored moment, not effects everywhere. Sections never fade in: every section is
 visible from the first paint, including in link previews, print and fast scrolling.
-- The walk-map route moves along as it scrolls into view (scroll-driven CSS, no JavaScript).
 - The hero drawing's route draws itself once (only while a hotel has no hero photo).
 - Room images zoom slightly on hover (devices with a mouse); the chat's typing dots rise in turn.
 
